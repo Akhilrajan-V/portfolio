@@ -1,586 +1,627 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<!--
-	Edited for personal use by Akhilrajan Vethirajan (v.akhilrajan@gmail.com)
--->
-<html>
-	<head>
-		<title>Akhilrajan Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-		<link href="assets/css/brands.css" rel="stylesheet">
-		<link href="assets/css/solid.css" rel="stylesheet">
-		<link href="assets/css/fontawesome.css" rel="stylesheet">
-
-		<style>
-			.exp-timeline-container {
-				position: relative;
-				width: 90%;
-				margin: 0 auto;
-				padding: 80px 0;
-			}
-			/* TIMELINE ITEMS */
-.exp-timeline-item {
-    position: relative;
-    width: 50%;
-    padding: 20px;
-    box-sizing: border-box;
-}
-
-.exp-timeline-item.left {
-    left: 50%;
-    text-align: right;
-}
-
-.exp-timeline-item.right {
-    left: 50%;
-    text-align: left;
-}
-
-/* Content box */
-.exp-timeline-item .content {
-    background: rgba(255,255,255,0.05);
-    padding: 15px 20px;
-    border-radius: 8px;
-    display: inline-block;
-    max-width: 80%; /* reduce width to fit nicely */
-}
-
-/* Adjust spacing for left/right items */
-.exp-timeline-item.left .content {
-    margin-right: calc(5% + 10px); /* relative to container */
-}
-
-.exp-timeline-item.right .content {
-    margin-left: calc(5% + 10px);
-}
-
-/* Timeline bullets */
-.exp-timeline-item::after {
-    content: '';
-    position: absolute;
-    top: 25px;
-    width: 14px;
-    height: 14px;
-    background: #18bfef;
-    border-radius: 50%;
-}
-
-.exp-timeline-item.left::after {
-    right: -7px;
-}
-
-.exp-timeline-item.right::after {
-    left: -7px;
-}
-
-/* Experience Placards */
-.exp-placards-container {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 40px;
-	margin: 40px 0;
-	flex-wrap: wrap;
-}
-
-.exp-placard {
-	flex: 1;
-	min-width: 200px;
-	padding: 30px;
-	border-radius: 12px;
-	background: rgba(255, 255, 255, 0.05);
-	border: 1px solid rgba(255, 255, 255, 0.1);
-	text-align: center;
-	transition: all 0.3s ease;
-	cursor: pointer;
-	position: relative;
-	overflow: hidden;
-}
-
-.exp-placard::before {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: -100%;
-	width: 100%;
-	height: 100%;
-	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-	transition: left 0.5s ease;
-	z-index: 0;
-}
-
-.exp-placard:hover::before {
-	left: 100%;
-}
-
-.exp-placard:hover {
-	transform: translateY(-8px) scale(1.05);
-	border-color: rgba(225, 17, 17, 0.3);
-}
-
-.exp-placard.left-placard {
-	background: linear-gradient(135deg, rgba(24, 191, 239, 0.15), rgba(24, 191, 239, 0.05));
-	border-color: rgba(24, 191, 239, 0.3);
-}
-
-.exp-placard.left-placard:hover {
-	box-shadow: 0 0 30px rgba(24, 191, 239, 0.4);
-}
-
-.exp-placard.right-placard {
-	background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(167, 139, 250, 0.05));
-	border-color: rgba(167, 139, 250, 0.3);
-}
-
-.exp-placard.right-placard:hover {
-	box-shadow: 0 0 30px rgba(167, 139, 250, 0.4);
-}
-
-.exp-placard-number {
-	font-size: 2.5rem;
-	font-weight: bold;
-	margin-bottom: 10px;
-	background: linear-gradient(90deg, #18bfef, #a78bfa);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	background-clip: text;
-	position: relative;
-	z-index: 1;
-}
-
-.exp-placard-label {
-	font-size: 0.95rem;
-	color: #000;
-	position: relative;
-	z-index: 1;
-	transition: color 0.3s ease;
-}
-
-.exp-placard:hover .exp-placard-label {
-	color: rgba(208, 11, 11, 0.95);
-}
-
-/* MOBILE */
-@media (max-width: 768px) {
-    .exp-timeline-item {
-        width: 100%;
-        left: 0 !important;
-        text-align: left;
-        padding-left: 60px;
-        margin-bottom: 30px;
-    }
-
-    .exp-timeline-line,
-    .exp-timeline-progress {
-        left: 20px;
-    }
-
-    .exp-timeline-item::after {
-        left: 12px;
-    }
-
-    .exp-timeline-item .content {
-        max-width: 90%;
-        margin: 0;
-    }
-
-	.exp-placards-container {
-		flex-direction: column;
-		gap: 20px;
-	}
-
-	.exp-placard {
-		width: 100%;
-	}
-}
-/* base line */
-.exp-timeline-line {
-	position: absolute;
-	left: 50%;
-	width: 4px;
-	height: 100%;
-	background: rgba(255,255,255,0.1);
-	transform: translateX(-50%);
-	/* z-index: 1; */
-}
-
-/* 🔥 GRADIENT PROGRESS */
-.exp-timeline-progress {
-	position: absolute;
-	left: 50%;
-	width: 4px;
-	height: 100%;
-	transform: translateX(-50%);
-	z-index: 2;
-
-	background: linear-gradient(
-		180deg,
-		#18bfef,
-		#4ade80,
-		#a78bfa,
-		#f59e0b
-	);
-
-	background-size: 100% 300%;
-	animation: expGradient 4s linear infinite;
-}
-
-@keyframes expGradient {
-	0% { background-position: 0% 0%; }
-	100% { background-position: 0% 100%; }
-}
-
-/* ITEMS */
-.exp-timeline-item {
-	position: relative;
-	width: 50%;
-	padding: 40px;
-	opacity: 0;
-	transform: translateY(50px);
-	transition: all 0.6s ease;
-}
-
-.exp-timeline-item.show {
-	opacity: 1;
-	transform: translateY(0);
-}
-
-.exp-left {
-	left: 0;
-	text-align: right;
-}
-
-.exp-right {
-	left: 50%;
-}
-
-/* CARD */
-.exp-content {
-	background: rgba(255,255,255,0.05);
-	backdrop-filter: blur(10px);
-	padding: 20px;
-	border-radius: 10px;
-	display: inline-block;
-	max-width: 420px;
-	transition: all 0.3s ease;
-}
-
-/* .exp-content p {
-	margin: 0;
-	margin-bottom: 8px;
-	line-height: 1.4;
-	word-wrap: break-word;
-	white-space: normal;
-} */
-
-/* .exp-content p:last-child {
-	margin-bottom: 0;
-} */
-
-.exp-content:hover {
-	transform: translateY(-5px) scale(1.03);
-}
-
-/* HEADER */
-.exp-header {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-}
-
-.exp-logo {
-	width: 28px;
-	height: 28px;
-}
-
-/* YEAR HIGHLIGHT */
-.exp-year {
-	display: inline-block;
-	margin: 10px 0;
-	font-weight: bold;
-	font-size: 0.9rem;
-
-	background: linear-gradient(90deg, #188befd0, #a78bfa);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-}
-
-/* DOT */
-.exp-timeline-item::after {
-	content: '';
-	position: absolute;
-	top: 45px;
-	width: 14px;
-	height: 14px;
-	background: #18bfef;
-	border-radius: 50%;
-	z-index: 3;
-}
-
-.exp-left::after { right: -7px; }
-.exp-right::after { left: -7px; }
-
-/* MOBILE */
-@media (max-width: 768px) {
-	.exp-timeline-item {
-		width: 100%;
-		left: 0 !important;
-		text-align: left;
-		padding-left: 60px;
-	}
-
-	.exp-timeline-line,
-	.exp-timeline-progress {
-		left: 20px;
-	}
-
-	.exp-timeline-item::after {
-		left: 12px;
-	}
-}
-		</style>
-	</head>
-
-	<body class="is-preload">
-
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
-
-				<!-- Intro -->
-					<div id="intro">
-						<h1>Hello! I am<br />
-						Akhilrajan</h1>
-						<p>A robotics engineering graduate, open to work as a full time employee in the field of robotics or automation.<br/> A dedicated engineer who loves to solve 
-						complex problems through innovative feasible solutions.<br/>
-						I am currently working as a Robotics Engineer at Caterpillar, Peoria, IL, CTCT Group.
-						<blockquote>
-							The best way to predict the future is to create it.
-						</blockquote>
-						
-						<a href="https://www.linkedin.com/in/akhilrajan/">Connect with me: @akhilrajan</a>
-						</a></p>
-						<ul class="actions">
-							<li><a href="#main" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
-
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">Akhilrajan Vethirajan</a>
-					</header>
-
-				<!-- Nav -->
-					<nav id="nav">
-						
-						<ul class="links">  
-
-							<li class="active"><a href="index.html">HOME</a></li>
-							<li><a href="research.html">Experience</a></li>							
-							<li><a href="Planning.html">Planning & Prediction Projects</a></li>
-							<li><a href="ML.html">ML Projects</a></li>
-							<li><a href="CVprojects.html">Perception Projects</a></li>
-							<li><a href="Gamedev.html">AR/VR GameDev</a></li>
-							<!-- <li><a href="#about_me">About Me</a></li> -->
-						</ul>
-
-						<ul class="icons">
-							
-							<li><a href="https://www.linkedin.com/in/akhilrajan/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-							<li><a href="https://github.com/Akhilrajan-V" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						</ul>
-					</nav>
-
-				<!-- Main -->
-					<div id="main">
-
-							<section>
-								<h2>About Me</h2>
-								<p><span class="image left"><img src="images/me.jpg" alt="" /></span>Hello! I am Akhil Rajan, a Robotics Software Engineer specializing in autonomy, state estimation, and control for real-world robotic 
-									systems. Currently at Caterpillar, I develop and deploy production-grade kinematic propagation and sensor fusion frameworks (GNSS + IMU) achieving millimeter-level accuracy on industrial machines. My experience spans
-									 VIO/EKF-based localization, LiDAR mapping, real-time perception on embedded platforms (Jetson Xavier), and end-to-end autonomy deployment on systems such as Boston Dynamics Spot. I focus on building modular, 
-									 high-performance algorithms that bridge simulation and hardware, with an emphasis on robustness, scalability, and production readiness. 
-									</p><br>									
-									<h3>Experience</h3>
-								<div class="exp-placards-container">
-									<div class="exp-placard left-placard">
-										<div class="exp-placard-number">4+</div>
-										<div class="exp-placard-label">Years in Robotics and Automation</div>
-									</div>
-									<div class="exp-placard right-placard">
-										<div class="exp-placard-number">6</div>
-										<div class="exp-placard-label">Years of Programming Experience</div>
-									</div>
-								</div>
-																				
-							</section>
-
-							<section> 
-								<div class="box">
-									<h2>Skills</h2>
-									<ul class="skill-list">
-									<li><i class="fas fa-code"></i> Programming Languages: C, C++, C#, Python </i></li>
-									<li><i class="fas fa-cogs"></i> Machine Learning Frameworks: TensorFlow, PyTorch</li>
-									<li><i class="fas fa-gamepad"></i> Game Development: Unity <i class="fab fa-unity"></i>, Unreal</i></li>
-									<li><i class="fa-solid fa-code-branch"></i> Version Control: Git <i class="fab fa-github"></i></li>
-									<li><i class="fab fa-docker"></i> Docker</li>									
-									<li><i class="fas fa-robot"></i> Robot Operating System (ROS/ROS2)</li>
-									<li><i class="fas fa-server"></i> Operating Systems: Windows <i class="fab fa-windows"></i>, Linux <i class="fab fa-linux">, </i> Ubuntu <i class="fab fa-ubuntu"></i></li>
-									</ul>	
-								</div>
-							</section> 
-
-							<section>								
-								<div class="box">
-									<h2>Education</h2>
-									<p><span class="image left"><img src="images/ssn logo.png" alt="" width="65" height="65"/></span> <b> SSN College of Engineering <br> Bachelor of Engineering, Electronics and Communication Engineering </b> <br> 2016 - 2020 </p>
-									<p><span class="image left"><img src="images/University-of-Maryland-Logo.png" alt="" width="150" height="150" /></span> <b> University of Maryland <br> Master of Engineering, Robotics Engineering </b> <br> 2021 - 2023</p>
-								</div>							
-							</section>
-
-							<section>																
-								<h2>Experience</h2>
-								<div class="exp-timeline-container" id="timeline">
-
-									<div class="exp-timeline-line"></div>
-									<div class="exp-timeline-progress" id="progress"></div>
-
-									<!-- ITEM -->
-									<div class="exp-timeline-item exp-left">
-										<div class="exp-content">
-											<div class="exp-header">                    
-												<h3>Caterpillar Inc.</h3>
-											</div>
-											<span class="exp-year">2024 – Present</span>
-											<p><b>Robotics Engineer</b></p>
-											<p>Sensorfusion, Kinematics, Dynamics, Controls, Production deployment.</p>
-										</div>
-									</div>
-
-									<div class="exp-timeline-item exp-right">
-										<div class="exp-content">
-											<div class="exp-header">                    
-												<h3>Maryland Department of Transport</h3>
-											</div>
-											<span class="exp-year">2023 – 2024</span>
-											<p><b>Robotics Software Engineer</b></p>
-											<p>Computer vision, VIO, 3D Reconstruction,State Estimation, Jetson deployment.</p>
-										</div>
-									</div>
-
-									<div class="exp-timeline-item exp-left">
-										<div class="exp-content">
-											<div class="exp-header">                    
-												<h3>UMD Robotics Center</h3>
-											</div>
-											<span class="exp-year">2022 – 2023</span>
-											<p><b>Research Assistant</b></p>
-											<p>Multi-robot autonomy, LiDAR mapping on Spot.</p>
-										</div>
-									</div>
-
-									<div class="exp-timeline-item exp-right">
-										<div class="exp-content">
-											<div class="exp-header">                    
-												<h3>ABU Robocon</h3>
-											</div>
-											<span class="exp-year">2019 – 2020</span>
-											<p><b>Developer</b></p>
-											<p>Quadruped robot, Perception, Path Planning.</p>
-										</div>
-									</div>
-
-								</div>									
-							</section>
-							<section>
-								<div class="box">
-									<h2>Projects</h2>
-									<h4>Checkout My Projects! </h4>
-									<div class="projects-container">									
-										<div><a href="Planning.html" class="button primary large" style="width: 500px;"><i class="fas fa-route" style="font-size: 2em"></i>  Path Planning Projects</a></div><br>
-										<div><a href="CVprojects.html" class="button primary large" style="width: 500px;"><i class="fas fa-camera" style="font-size: 2em"></i>  Computer Vision Projects</a></div><br>
-										<div><a href="Gamedev.html" class="button primary large" style="width: 500px;"><i class="far fa-vr-cardboard" style="font-size: 2em"></i>  3D, AR/VR Projects</a></div><br>
-										<div><a href="ML.html" class="button primary large" style="width: 500px;"><i class="fas fa-border-none" style="font-size: 2em"></i> Machine Learning Projects</a></div>
-										
-									</div>
-								</div>
-							</section>
-
-
-						<footer>
-							<section>
-								<div class="box" id="coonect">
-								
-									<h2>Connect with me</h2>
-										<ul class="icons">
-										
-											<li><a href="https://www.linkedin.com/in/akhilrajan/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-											<li><a href="https://github.com/Akhilrajan-V" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-										</ul>
-								</div>
-							</section>
-						</footer>
-					</div>
-				
-
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; Untitled</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
-					</div>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-		
-			<script>
-			const progress = document.getElementById('progress');
-			const timeline = document.getElementById('timeline');
-			const items = document.querySelectorAll('.exp-timeline-item');
-
-			window.addEventListener('scroll', () => {
-				const scrollTop = window.scrollY;
-				const timelineTop = timeline.offsetTop;
-				const timelineHeight = timeline.offsetHeight;
-				const windowHeight = window.innerHeight;
-
-				// Compute visible portion of timeline
-				let progressHeight = scrollTop + windowHeight/2 - timelineTop;
-
-				// Cap it between 0 and timeline height
-				if(progressHeight < 0) progressHeight = 0;
-				if(progressHeight > timelineHeight) progressHeight = timelineHeight;
-
-				progress.style.height = progressHeight + "px";
-
-				// Reveal items
-				items.forEach(item => {
-					const rect = item.getBoundingClientRect();
-					if(rect.top < window.innerHeight * 0.85) {
-						item.classList.add('show');
-					}
-				});
-			});
-
-// Add click handlers to experience placards
-document.querySelectorAll('.exp-placard').forEach(placard => {
-	placard.addEventListener('click', () => {
-		window.location.href = 'research.html';
-	});
-});
-</script>
-	</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akhilrajan Vethirajan — Robotics Engineer</title>
+  <meta name="description" content="Akhil Rajan is a robotics software engineer working on autonomy, state estimation and control for robots that operate in the real world.">
+  <meta name="theme-color" content="#1c1e21">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=25">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="js/main.js?v=25"></script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <!-- Line-art illustrations, drawn for this site -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ill-quadruped" viewBox="0 0 240 150">
+      <rect x="62" y="44" width="112" height="30" rx="6"/>
+      <rect x="100" y="30" width="34" height="14" rx="3"/>
+      <ellipse cx="117" cy="26" rx="11" ry="5"/>
+      <path d="M174 52 l26 -6 l8 10 l-26 8 z"/>
+      <circle cx="204" cy="52" r="2.5"/>
+      <path d="M78 74 l-14 30 l12 34"/><circle cx="64" cy="104" r="4"/>
+      <path d="M100 74 l10 32 l-10 32"/><circle cx="110" cy="106" r="4"/>
+      <path d="M150 74 l-14 30 l12 34"/><circle cx="136" cy="104" r="4"/>
+      <path d="M166 74 l10 32 l-10 32"/><circle cx="176" cy="106" r="4"/>
+      <path d="M20 140 h200" stroke-dasharray="3 5"/>
+    </symbol>
+    <symbol id="ill-stewart" viewBox="0 0 240 150">
+      <path d="M70 40 h100 l14 12 h-128 z"/>
+      <path d="M40 126 h160 l-18 -14 h-124 z"/>
+      <path d="M62 112 L78 52 M96 112 L78 52 M110 112 L130 52 M134 112 L130 52 M148 112 L170 52 M176 112 L170 52"/>
+      <circle cx="78" cy="52" r="3"/><circle cx="130" cy="52" r="3"/><circle cx="170" cy="52" r="3"/>
+      <path d="M120 40 v-26 m-6 6 l6 -6 l6 6"/>
+      <path d="M200 22 q10 6 0 12 q-10 6 0 12 q10 6 0 12"/>
+    </symbol>
+    <symbol id="ill-nerf" viewBox="0 0 240 150">
+      <path d="M120 52 l26 14 v30 l-26 14 l-26 -14 v-30 z M94 66 l26 14 l26 -14 M120 80 v30"/>
+      <rect x="18" y="58" width="30" height="22" rx="3"/><circle cx="33" cy="69" r="6"/>
+      <rect x="192" y="58" width="30" height="22" rx="3"/><circle cx="207" cy="69" r="6"/>
+      <rect x="105" y="4" width="30" height="22" rx="3"/><circle cx="120" cy="15" r="6"/>
+      <path d="M48 69 L92 76 M192 69 L148 76 M120 26 L120 50" stroke-dasharray="3 4"/>
+      <path d="M40 132 h160" stroke-dasharray="2 6"/>
+    </symbol>
+    <symbol id="ill-face" viewBox="0 0 240 150">
+      <ellipse cx="72" cy="75" rx="36" ry="46"/>
+      <ellipse cx="168" cy="75" rx="36" ry="46"/>
+      <path d="M58 64 l14 -4 l14 4 M58 64 l14 14 l14 -14 M72 78 l0 18 M60 104 l12 -8 l12 8 M58 64 l2 40 M86 64 l-2 40"/>
+      <path d="M154 64 l14 -4 l14 4 M154 64 l14 14 l14 -14 M168 78 l0 18 M156 104 l12 -8 l12 8 M154 64 l2 40 M182 64 l-2 40"/>
+      <circle cx="58" cy="64" r="2.5"/><circle cx="86" cy="64" r="2.5"/><circle cx="72" cy="78" r="2.5"/><circle cx="72" cy="96" r="2.5"/>
+      <circle cx="154" cy="64" r="2.5"/><circle cx="182" cy="64" r="2.5"/><circle cx="168" cy="78" r="2.5"/><circle cx="168" cy="96" r="2.5"/>
+      <path d="M110 75 h20" stroke-dasharray="3 4"/>
+    </symbol>
+    <symbol id="ill-headset" viewBox="0 0 240 150">
+      <path d="M48 58 q0 -18 18 -18 h108 q18 0 18 18 v30 q0 18 -18 18 h-30 l-12 -14 h-24 l-12 14 h-30 q-18 0 -18 -18 z"/>
+      <circle cx="90" cy="72" r="15"/><circle cx="150" cy="72" r="15"/>
+      <path d="M48 66 h-22 v-10 M192 66 h22 v-10"/>
+      <path d="M30 130 l40 -14 M210 130 l-40 -14 M70 116 h100" stroke-dasharray="3 5"/>
+    </symbol>
+    <symbol id="ill-audio" viewBox="0 0 240 150">
+      <rect x="30" y="58" width="22" height="34" rx="3"/>
+      <path d="M52 62 l22 -16 v58 l-22 -16"/>
+      <path d="M92 52 q14 23 0 46 M108 40 q22 35 0 70 M124 28 q30 47 0 94"/>
+      <path d="M196 20 v110 M196 20 l14 10 v110 l-14 -10"/>
+      <path d="M150 75 l46 -20 M150 75 l46 20" stroke-dasharray="3 4"/>
+    </symbol>
+    <symbol id="ill-teleport" viewBox="0 0 240 150">
+      <circle cx="46" cy="58" r="8"/><path d="M46 66 v34 M46 76 l-12 12 M46 76 l12 12 M46 100 l-10 26 M46 100 l10 26"/>
+      <path d="M60 74 q70 -80 132 44" stroke-dasharray="4 5"/>
+      <ellipse cx="192" cy="122" rx="22" ry="7"/><path d="M192 122 l14 -6"/>
+      <path d="M10 134 h220" stroke-dasharray="2 6"/>
+    </symbol>
+    <symbol id="ill-ray" viewBox="0 0 240 150">
+      <path d="M40 104 l26 -14 l10 8 l-24 16 z"/><path d="M66 90 l8 -6"/>
+      <path d="M74 84 L170 48" stroke-dasharray="4 4"/>
+      <path d="M170 34 l24 -10 l24 10 v28 l-24 10 l-24 -10 z M170 34 l24 10 l24 -10 M194 44 v28"/>
+    </symbol>
+    <symbol id="ill-plan" viewBox="0 0 240 150">
+      <rect x="70" y="28" width="34" height="40"/><rect x="138" y="70" width="40" height="34"/>
+      <path d="M40 120 L40 92 L120 92 L120 50 L200 50 L200 26" stroke-dasharray="6 5"/>
+      <circle cx="40" cy="120" r="6"/><circle cx="200" cy="26" r="9"/><circle cx="200" cy="26" r="2.5"/>
+    </symbol>
+    <symbol id="ill-cart" viewBox="0 0 240 150">
+      <path d="M10 92 h220"/>
+      <rect x="92" y="60" width="56" height="26" rx="3"/><circle cx="104" cy="90" r="6"/><circle cx="136" cy="90" r="6"/>
+      <path d="M120 60 L96 34"/><circle cx="96" cy="34" r="6"/>
+      <path d="M96 34 L134 18"/><circle cx="134" cy="18" r="6"/>
+      <path d="M120 20 v110" stroke-dasharray="3 5"/>
+      <path d="M52 73 h36 m-8 -5 l8 5 l-8 5"/>
+    </symbol>
+  </svg>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Fixed top bar -->
+  <header class="topbar">
+    <a class="topbar__id" href="#top">
+      <strong>Akhil Rajan</strong>
+      <span>Robotics Software Engineer, Caterpillar</span>
+    </a>
+    <nav class="topbar__nav" aria-label="Sections">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#toolkit" data-nav="toolkit">Toolkit</a>
+      <a class="topbar__cv" href="assets/Akhilrajan-Vethirajan-Resume.pdf" download><i class="logo" data-logo="file-pdf"></i>Résumé</a>
+    </nav>
+  </header>
+
+  <!-- Fixed bottom dock -->
+  <div class="dock">
+    <div class="dock__start">
+      <ul class="legend" aria-label="Scene legend">
+        <li><i class="sw sw--scan"></i>Laser scan</li>
+        <li><i class="sw sw--plan"></i>Planned path</li>
+        <li><i class="sw sw--cost"></i>Costmap</li>
+      </ul>
+      <p class="readout" aria-hidden="true"><span class="readout__topic">/odom</span><span id="ro-x">x 0.00</span><span id="ro-z">y 0.00</span><span id="ro-s">σ 0.00 m</span></p>
+    </div>
+    <div class="view-toggle" role="group" aria-label="Scene view">
+      <button type="button" data-view="iso" aria-pressed="true">3D</button>
+      <button type="button" data-view="map" aria-pressed="false">Map</button>
+    </div>
+    <a class="talk" href="#contact">Let’s talk</a>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <header class="hero" id="hero">
+      <div class="hero__labels">
+        <a class="tag" href="#about" data-key="about"><strong>About</strong><span>Autonomy, estimation and control</span></a>
+        <a class="tag" href="#experience" data-key="experience"><strong>Experience</strong><span>Five teams, one question: where is the robot?</span></a>
+        <a class="tag" href="#projects" data-key="projects"><strong>Projects</strong><span>Planners, perception, learning, VR</span></a>
+        <a class="tag" href="#toolkit" data-key="toolkit"><strong>Toolkit</strong><span>C++, Python, ROS 2 and the math</span></a>
+      </div>
+
+      <div class="hero__statement">
+        <h1>I build the positioning and control systems that guide machines through the real world.</h1>
+        <p>From filter math to the machine on the job site.</p>
+        <p class="hero__hint">Scroll, and the robot drives to each section.</p>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section class="chapter" id="about" data-block="about" aria-labelledby="about-h">
+      <div class="chapter__inner">
+        <h2 id="about-h">About</h2>
+        <figure class="portrait">
+          <img src="assets/img/me.jpg" width="1400" height="1400" alt="Portrait of Akhil Rajan" loading="lazy" decoding="async">
+        </figure>
+        <div class="prose">
+          <p class="lede">I’m Akhil Rajan, a robotics software engineer working on autonomy, state estimation and control for robots that operate in the real world.</p>
+          <p>At Caterpillar I work where estimation meets steel. I fuse GNSS, inertial and visual measurements into one pose estimate the machine can trust, with its uncertainty tracked through every frame transform. Then I close the control loops around that estimate, so a blade lands on the design surface to within millimeters while the machine pitches, slips and vibrates underneath it.</p>
+          <p>Before that I worked on VIO and EKF-based localization, LiDAR mapping, real-time perception on embedded platforms like the NVIDIA Jetson Xavier, and end-to-end autonomy on Boston Dynamics Spot.</p>
+          <p>I like modular, high-performance algorithms that carry over from simulation to hardware, and I judge them by whether they stay robust, scale, and hold up in production.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>End-effector accuracy on graders</dt><dd>≤ 3 mm</dd></div>
+          <div><dt>Robotics and automation</dt><dd>4+ years</dd></div>
+          <div><dt>Programming</dt><dd>6 years</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="chapter" id="experience" data-block="experience" aria-labelledby="exp-h">
+      <div class="chapter__inner">
+        <h2 id="exp-h">Experience</h2>
+        <p class="chapter__intro">Five teams across industry, government, research and competition. Each one asked the same question in a new setting: where is the robot, and can it be trusted to act on that?</p>
+
+        <article class="role" data-sub="0">
+          <header class="role__head">
+            <img class="role__logo" src="assets/logos/caterpillar-logo.png" alt="" width="48" height="48">
+            <div>
+              <h3>Caterpillar Inc.</h3>
+              <p class="role__meta">Robotics Software Engineer <span class="sep">/</span> Apr 2024 – present</p>
+            </div>
+          </header>
+          <p>I develop and deploy production-grade positioning, estimation and control systems for industrial machines working in real-world conditions. I built a kinematic propagation framework that combines GNSS with rigid-body IMU accelerations and VIO for accurate body-space transformations, holding end-effector error to 3 mm or less on motor graders.</p>
+          <p>My control and estimation algorithms are modular and plug-and-play, independent of sensor type and machine platform. I validate them in a high-fidelity 3D physics model of earth-moving machines, wrote the middleware that talks to the machine’s sensors and actuators over CAN bus, and shipped the tested components on machines now in production.</p>
+          <p>Every release goes through a staged validation pipeline: software-in-the-loop against the physics model, hardware-in-the-loop on real controllers, and bench tests with the actual sensors. It then runs on machines at the Peoria Proving Ground (PPG), where I work closely with the test engineers to tune it on the dirt.</p>
+          <ul class="chips">
+            <li><i class="logo" data-logo="CPP-100"></i>C++</li>
+            <li><i class="logo" data-logo="python"></i>Python</li>
+            <li><i class="logo" data-logo="satellite-dish"></i>GNSS + IMU fusion</li>
+            <li>Kinematics</li><li>Control systems</li><li>CAN bus</li><li>Physics simulation</li><li>SIL / HIL testing</li>
+            <li><i class="logo" data-logo="protobuf"></i>Protobuf</li>
+          </ul>
+          <div class="gallery">
+            <button type="button" class="shot" data-full="assets/img/catshow.jpg"><img src="assets/img/catshow.jpg" width="1400" height="788" alt="A row of Caterpillar excavators with booms raised behind a dozer on a graded site" loading="lazy" decoding="async"></button>
+            <button type="button" class="shot" data-full="assets/img/grader.jpg"><img src="assets/img/grader.jpg" width="788" height="1400" alt="Close view of a Caterpillar motor grader's front wheel and frame" loading="lazy" decoding="async"></button>
+            <button type="button" class="shot shot--top" data-full="assets/img/sprint-trophy.png"><img src="assets/img/sprint-trophy.png" width="544" height="602" alt="Akhil shaking hands with a Caterpillar colleague while receiving a sprint trophy" loading="lazy" decoding="async"></button>
+          </div>
+        </article>
+
+        <article class="role" data-sub="1">
+          <header class="role__head">
+            <img class="role__logo" src="assets/logos/mdot-logo.png" alt="" width="48" height="48">
+            <div>
+              <h3>Maryland Department of Transportation</h3>
+              <p class="role__meta">Robotics Software Engineer <span class="sep">/</span> May 2023 – Apr 2024</p>
+            </div>
+          </header>
+          <p>I led robotics research for autonomous video inspection of storm-drain pipelines, building localization, mapping and perception for aerial and ground inspection robots. VIO with Extended Kalman Filter fusion of IMU and visual odometry reached 89% localization accuracy in GPS-denied pipes.</p>
+          <p>I trained and deployed a custom YOLOv5 defect-detection model on an NVIDIA Jetson Xavier, running in real time at 45 FPS for cracks and anomalies, and built a Gaussian Splatting reconstruction pipeline that models feature-scarce underground scenes accurately.</p>
+          <ul class="chips">
+            <li><i class="logo" data-logo="python"></i>Python</li>
+            <li><i class="logo" data-logo="ros-icon"></i>ROS</li>
+            <li>VIO + EKF</li>
+            <li><i class="logo" data-logo="microchip"></i>YOLOv5 on Jetson</li>
+            <li>Gaussian Splatting</li>
+          </ul>
+          <p class="links"><a href="https://youtu.be/7M8Z1vFG_YA">Project video</a></p>
+          <div class="gallery">
+            <button type="button" class="shot" data-full="assets/img/culvertdrone.jpg"><img src="assets/img/culvertdrone.jpg" width="1050" height="1400" alt="Caged inspection drone with a LiDAR sensor resting on asphalt" loading="lazy" decoding="async"></button>
+            <button type="button" class="shot" data-full="assets/img/culvertpipe.jpg"><img src="assets/img/culvertpipe.jpg" width="1050" height="1400" alt="Storm-drain culvert pipe being inspected" loading="lazy" decoding="async"></button>
+            <button type="button" class="shot" data-full="assets/img/culvertpath.jpg"><img src="assets/img/culvertpath.jpg" width="1400" height="1050" alt="Robot path through a culvert inspection site" loading="lazy" decoding="async"></button>
+          </div>
+        </article>
+
+        <article class="role" data-sub="2">
+          <header class="role__head">
+            <img class="role__logo" src="assets/logos/umd-robotics-logo.png" alt="" width="48" height="48">
+            <div>
+              <h3>University of Maryland Robotics Center</h3>
+              <p class="role__meta">Research Assistant <span class="sep">/</span> Mar 2022 – May 2023</p>
+            </div>
+          </header>
+          <p>I engineered a collaborative multi-robot search and rescue system: an aerial drone scans the search area and sends likely target coordinates to a quadruped robot. EKF-based localization fuses GPS, IMU and odometry.</p>
+          <p>I developed a Dynamic Window Approach planner that avoids obstacles from LiDAR data while building a 3D map as the robot drives to its target. I deployed the navigation stack on a Jetson Xavier payload mounted on Boston Dynamics Spot, which reached its goal 92% of the time within 0.2 m.</p>
+          <ul class="chips">
+            <li><i class="logo" data-logo="python"></i>Python</li>
+            <li><i class="logo" data-logo="ros-icon"></i>ROS</li>
+            <li>EKF</li><li>DWA planning</li><li>3D LiDAR mapping</li><li>Boston Dynamics Spot</li>
+          </ul>
+          <div class="gallery gallery--two">
+            <button type="button" class="shot" data-full="assets/img/20221123-144605.jpg"><img src="assets/img/20221123-144605.jpg" width="1400" height="1050" alt="Akhil crouching beside Boston Dynamics Spot fitted with a LiDAR in the lab" loading="lazy" decoding="async"></button>
+            <button type="button" class="shot" data-full="assets/img/umd-me.jpg"><img src="assets/img/umd-me.jpg" width="654" height="1400" alt="Akhil in graduation robes kneeling beside Spot" loading="lazy" decoding="async"></button>
+          </div>
+        </article>
+
+        <article class="role" data-sub="3">
+          <header class="role__head">
+            <img class="role__logo role__logo--wide" src="assets/logos/robocon.png" alt="" width="96" height="48">
+            <div>
+              <h3>ABU Robocon</h3>
+              <p class="role__meta">Developer <span class="sep">/</span> 2019 – 2020</p>
+            </div>
+          </header>
+          <p>I was part of the team that built a quadruped robot for the ABU Asia-Pacific Robot Contest. I developed its path planner and designed the mechanical sensor assembly that mounted and aligned its sensors on the walking frame. It was my first robot that had to work on a deadline, in front of a crowd.</p>
+          <ul class="chips"><li>Quadruped robot</li><li>Path planning</li><li>Sensor assembly design</li><li>Team build</li></ul>
+          <svg class="ill" role="img" aria-label="Line drawing of a quadruped robot"><use href="#ill-quadruped"/></svg>
+        </article>
+
+        <article class="role" data-sub="4">
+          <header class="role__head">
+            <img class="role__logo" src="assets/logos/iit-indore.png" alt="IIT Indore logo" width="48" height="48" loading="lazy">
+            <div>
+              <h3>Indian Institute of Technology, Indore</h3>
+              <p class="role__meta">Research Intern <span class="sep">/</span> May – Jul 2019</p>
+            </div>
+          </header>
+          <p>I developed a PID controller for a Stewart platform driven by shape-memory alloy (SMA) thin films with silver-copper metal interfaces, building on an analysis of ten research papers on electrically actuating SMA thin films.</p>
+          <p>Measuring with DAQ hardware and LabVIEW, I found electrical actuation to be 25% more efficient than direct heat actuation, which let us shrink the components by more than 30%.</p>
+          <ul class="chips"><li>PID control</li><li>Shape-memory alloys</li><li>LabVIEW</li><li>DAQ</li></ul>
+          <svg class="ill" role="img" aria-label="Line drawing of a Stewart platform"><use href="#ill-stewart"/></svg>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="chapter" id="projects" data-block="projects" aria-labelledby="proj-h">
+      <div class="chapter__inner">
+        <h2 id="proj-h">Projects</h2>
+        <p class="chapter__intro">Most of these started as a question about how an algorithm really works, answered by writing it from scratch.</p>
+
+        <nav class="missions" aria-label="Project fields">
+          <p class="missions__label">Pick a field. The robot plans a path to it.</p>
+          <ul>
+          <li><a class="mission" href="#planning" data-mission="0" style="--c: #4f9dff">
+            <span class="mission__goal">goal_01</span>
+            <svg class="mission__ill" aria-hidden="true"><use href="#ill-plan"/></svg>
+            <span class="mission__title">Planning and prediction</span>
+            <span class="mission__sub">Search, sampling and learned planners</span>
+            <span class="mission__count">7 projects<span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="mission" href="#perception" data-mission="1" style="--c: #3ee08a">
+            <span class="mission__goal">goal_02</span>
+            <svg class="mission__ill" aria-hidden="true"><use href="#ill-nerf"/></svg>
+            <span class="mission__title">Perception</span>
+            <span class="mission__sub">SLAM, vision and 3D reconstruction</span>
+            <span class="mission__count">5 projects<span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="mission" href="#ml" data-mission="2" style="--c: #b48cff">
+            <span class="mission__goal">goal_03</span>
+            <svg class="mission__ill" aria-hidden="true"><use href="#ill-face"/></svg>
+            <span class="mission__title">Machine learning</span>
+            <span class="mission__sub">Models trained from the ground up</span>
+            <span class="mission__count">3 projects<span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="mission" href="#xr" data-mission="3" style="--c: #ff7ab8">
+            <span class="mission__goal">goal_04</span>
+            <svg class="mission__ill" aria-hidden="true"><use href="#ill-headset"/></svg>
+            <span class="mission__title">Games, AR and VR</span>
+            <span class="mission__sub">Immersive 3D and XR builds</span>
+            <span class="mission__count">4 projects<span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="mission mission--soon" href="#controls" data-mission="4" style="--c: #f5b300">
+            <span class="mission__goal">goal_05</span>
+            <svg class="mission__ill" aria-hidden="true"><use href="#ill-cart"/></svg>
+            <span class="mission__title">Controls</span>
+            <span class="mission__sub">Write-ups in progress</span>
+            <span class="mission__count">Coming soon<span aria-hidden="true">→</span></span>
+          </a></li>
+          </ul>
+        </nav>
+
+        <div class="group" data-sub="0" id="planning" style="--c: #4f9dff">
+          <p class="group__goal">goal_01 / 05</p>
+          <h3>Planning and prediction</h3>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/rrt-demo.gif" width="480" height="300" alt="UR10e arm following an RRT-planned path in simulation" loading="lazy" decoding="async">
+            <div>
+              <h4>RRT planner for a 6-DOF manipulator</h4>
+              <p>An RRT planner written from scratch for the UR10e arm. The workspace is sampled and graphed in the arm’s configuration space, and the tree grows with a pick-and-place bias so it reaches the goal faster. Joint limits are tuned to a predefined workspace.</p>
+              <p class="links"><a href="https://github.com/Akhilrajan-V/RRT-Manipulator-path_planner">Code</a><a href="https://youtu.be/HobVb2DzqRs">Demo video</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/googlenet2-output.gif" width="480" height="300" alt="Predicted trajectories for agents around the ego vehicle" loading="lazy" decoding="async">
+            <div>
+              <h4>Deep CNN for AV motion prediction</h4>
+              <p>A custom deep CNN that reads bird’s-eye-view images of traffic and predicts every visible agent’s trajectory five seconds ahead, trained on Lyft’s motion prediction dataset. The ego vehicle then plans its own motion around those predictions.</p>
+              <p class="links"><a href="https://github.com/Akhilrajan-V/Motion-Prediction">Code</a><a href="https://drive.google.com/file/d/1zQpzi1d6MTcVcf1Q8naU1XEkKrvZcsQ3/view?usp=sharing">Demo video</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/planner-sim.gif" width="480" height="300" alt="Rasterized driving scene with the planned ego-vehicle trajectory" loading="lazy" decoding="async">
+            <div>
+              <h4>Learned motion planning</h4>
+              <p>A motion planner built on a pretrained GoogLeNet and trained on Lyft’s planning and prediction dataset to plan the ego vehicle’s motion within its constraints. I added fully connected layers at the output and reshaped the input layer to match the rasterizer.</p>
+              <p class="links"><a href="https://github.com/Akhilrajan-V/Motion-Planning">Code</a><a href="https://drive.google.com/file/d/1AGsY38kbc_mUyVTMtRBH0WIBJ2gdY3U5/view?usp=drive_link">Demo video</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/astar-turtlebot-sim.gif" width="480" height="300" alt="TurtleBot3 following an A* path in Gazebo" loading="lazy" decoding="async">
+            <div>
+              <h4>A* planner for TurtleBot3</h4>
+              <p>A 3D environment turned into a 2D map for a search-based planner. A* uses the TurtleBot3 Burger’s wheel RPMs as its action set, and a ROS publisher streams them to the simulated robot to reach the goal in Gazebo.</p>
+              <p class="links"><a href="https://github.com/Akhilrajan-V/Astar-Turtlebot3">Code</a><a href="https://drive.google.com/file/d/1jPLDGjhEVGJmv3vbVF6zBqmSQ8EbIT0m/view?usp=sharing">Demo video</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/final-path.gif" width="480" height="300" alt="Multi-goal roadmap path across a warehouse map" loading="lazy" decoding="async">
+            <div>
+              <h4>Multi-goal probabilistic roadmap</h4>
+              <p>A PRM planner for warehouse robots that collect and place items across sections. A new “A* distance” heuristic finds the best path between consecutive targets, and solving the travelling salesperson problem orders the full route.</p>
+              <p class="links"><a href="https://github.com/Akhilrajan-V/Multiple-Goal-PRM">Code</a><a href="https://drive.google.com/file/d/1-aYjEjjdbMb1lHekGhyVQi9Ot1yIfMFQ/view?usp=drive_link">Demo video</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/dijkstra.gif" width="480" height="300" alt="Dijkstra search expanding across a 2D obstacle map" loading="lazy" decoding="async">
+            <div>
+              <h4>Dijkstra planner for a wheeled robot</h4>
+              <p>Dijkstra’s algorithm on a 2D map taken from a 3D environment, with forward, backward, left and right moves. Obstacles are inflated by the robot’s footprint so every path stays collision-free.</p>
+              <p class="links"><a href="https://github.com/Akhilrajan-V/Dijkstra_Pathfinding_Algorithm">Code</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/sar.jpg" width="354" height="227" alt="Two TurtleBot3 robots in a custom Gazebo world" loading="lazy" decoding="async">
+            <div>
+              <h4>Search and rescue robots</h4>
+              <p>Two TurtleBot3 robots in a custom Gazebo world. An explorer visits target locations and scans for civilians, marked by ArUco tags. A rescuer then navigates to each one in priority order.</p>
+              <p class="links"><a href="https://github.com/Akhilrajan-V/Search_And_Rescue_Gazebo">Code</a></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="group" data-sub="1" id="perception" style="--c: #3ee08a">
+          <p class="group__goal">goal_02 / 05</p>
+          <h3>Perception</h3>
+
+          <article class="proj">
+            <svg class="proj__media proj__media--ill" role="img" aria-label="Three camera views around a reconstructed object"><use href="#ill-nerf"/></svg>
+            <div>
+              <h4>Single image to 3D with diffusion and NeRF</h4>
+              <p>An implementation of the Zero-1-to-3 pipeline: view-conditioned diffusion with CLIP-based pose embeddings generates controllable novel views from one image. MiDaS depth estimation and Point-E initialization then feed NeRF optimization for a consistent 3D reconstruction.</p>
+              <p class="links"><a href="https://www.youtube.com/watch?v=g_wVLuMYegA">Demo video</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/visualodo.jpg" width="1400" height="601" alt="Estimated camera trajectory from monocular visual SLAM" loading="lazy" decoding="async">
+            <div>
+              <h4>Monocular visual SLAM</h4>
+              <p>A visual SLAM pipeline written from scratch: depth estimation, SIFT features, Perspective-n-Point, nonlinear triangulation and keyframe selection, with bundle adjustment to cut reprojection error. It reached 84.3% odometry accuracy on KITTI and runs on a low-end SoC at about 50 FPS.</p>
+              <p class="links"><a href="https://github.com/aswathselvam/Mono-V-SLAM">Code</a><a href="https://www.youtube.com/watch?v=Nj5nIHlJmwM">Demo video</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/pointcloud.gif" width="480" height="300" alt="Reconstructed 3D point cloud rotating" loading="lazy" decoding="async">
+            <div>
+              <h4>Structure from Motion</h4>
+              <p>Rebuilds 3D structure from a set of images: features are extracted and matched across views, epipolar geometry recovers camera poses, and triangulated points are reprojected to reconstruct the object in focus.</p>
+              <p class="links"><a href="https://github.com/aswathselvam/Mono-V-SLAM">Code</a><a href="https://www.youtube.com/watch?v=Nj5nIHlJmwM">Demo video</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/cube-ss.jpg" width="1400" height="743" alt="A 3D cube projected onto a detected AR tag" loading="lazy" decoding="async">
+            <div>
+              <h4>AR tag detection and cube projection</h4>
+              <p>Detects an AR tag in video, superimposes an image onto it, then projects a 3D cube on top using the recovered pose.</p>
+              <p class="links"><a href="https://drive.google.com/file/d/1sI7ecA_CDnoxOU5vWGBy1FHUKwkh2Gbr/view?usp=sharing">Demo video</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/curve-detect.jpg" width="1280" height="717" alt="Detected lane overlay with turn radius on a road image" loading="lazy" decoding="async">
+            <div>
+              <h4>Lane detection and turn prediction</h4>
+              <p>Image-processing lane detection for autonomous vehicles. It estimates the current lane’s turn radius and the vehicle’s offset from lane center so it can hold its lane.</p>
+              <p class="links"><a href="https://drive.google.com/file/d/1pmeUvAdmHoVTQMh2VsuWwOmt2T-Bumat/view?usp=sharing">Demo video</a></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="group" data-sub="2" id="ml" style="--c: #b48cff">
+          <p class="group__goal">goal_03 / 05</p>
+          <h3>Machine learning</h3>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/simulation.gif" width="480" height="300" alt="Vehicle driving itself in the CARLA simulator" loading="lazy" decoding="async">
+            <div>
+              <h4>Autonomous driving with DQN in CARLA</h4>
+              <p>A DQN controller drives a vehicle in the <a href="https://carla.org/">CARLA</a> simulator, learning a policy that picks speed and steering. RGB camera frames feed an Xception-based network that outputs three Q-values, one per action. Q-values update through the Bellman optimality equation, with epsilon-greedy exploration.</p>
+              <p class="links"><a href="https://github.com/lavanyasureshkannan/DQN_CARLA">Code</a><a href="https://drive.google.com/file/d/1aACYFWoEKdniMg12WVN5QuElQdWY7qzh/view?usp=sharing">Demo video</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <svg class="proj__media proj__media--ill" role="img" aria-label="Two face outlines with matched landmark points"><use href="#ill-face"/></svg>
+            <div>
+              <h4>Face verification with a CNN</h4>
+              <p>A convolutional network that extracts facial features from two images and decides whether they show the same person. Trained on the <a href="http://vis-www.cs.umass.edu/lfw/">LFW dataset</a>.</p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <img class="proj__media" src="assets/img/pca-ml.jpg" width="558" height="324" alt="PCA projection of face image data" loading="lazy" decoding="async">
+            <div>
+              <h4>Classical classifiers from scratch</h4>
+              <p>Bayes, k-NN, SVM, kernel SVM and boosted SVM, written from the math up with no ML libraries. PCA and MDA reduce dimensionality before training, and the classifiers identify subjects or tell a neutral face from an expressive one.</p>
+              <p class="links"><a href="https://github.com/Akhilrajan-V/ML-Classifiers">Code</a></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="group" data-sub="3" id="xr" style="--c: #ff7ab8">
+          <p class="group__goal">goal_04 / 05</p>
+          <h3>Games, AR and VR</h3>
+          <p class="group__intro">I’ve built immersive 3D, AR and VR games and apps, including inverse-kinematics character rigging and 3D avatars. On my XR course project I was lead game developer: I modeled assets in Blender and designed the virtual environment and its puzzle systems.</p>
+
+          <article class="proj">
+            <svg class="proj__media proj__media--ill" role="img" aria-label="Line drawing of a VR headset"><use href="#ill-headset"/></svg>
+            <div>
+              <h4>Escape Room: Do or Die</h4>
+              <p>A two-level VR escape room built in Unity with two friends. Solve every puzzle in a level to unlock the next.</p>
+              <p class="links"><a href="https://sites.google.com/view/escaperoomdod/home?authuser=2">Game website</a></p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <svg class="proj__media proj__media--ill" role="img" aria-label="Sound waves reflecting off a wall"><use href="#ill-audio"/></svg>
+            <div>
+              <h4>Spatial audio in a game engine</h4>
+              <p>Models how audio sources interact with different materials and meshes. Sounds change with their frequency and the surface they hit, using physical audio raycasts and tuned material properties.</p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <svg class="proj__media proj__media--ill" role="img" aria-label="A figure teleporting along an arc to a target"><use href="#ill-teleport"/></svg>
+            <div>
+              <h4>VR locomotion</h4>
+              <p>Two controller-driven ways to move: smooth joystick locomotion, and teleportation where you choose both where you land and which way you face.</p>
+            </div>
+          </article>
+
+          <article class="proj">
+            <svg class="proj__media proj__media--ill" role="img" aria-label="A controller ray selecting a distant cube"><use href="#ill-ray"/></svg>
+            <div>
+              <h4>VR interaction</h4>
+              <p>Physics-driven objects you can grab and throw in Unity, using the Oculus controller API, with raycast selection for objects out of reach.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="group group--soon" data-sub="4" id="controls" style="--c: #f5b300">
+          <p class="group__goal">goal_05 / 05</p>
+          <h3>Controls</h3>
+          <article class="proj">
+            <svg class="proj__media proj__media--ill" role="img" aria-label="Double pendulum on a cart"><use href="#ill-cart"/></svg>
+            <div>
+              <h4>Write-ups in progress</h4>
+              <p>Control is most of my day job, and where I started: my first research was a PID controller for an SMA-actuated Stewart platform. Project write-ups for this section are on their way.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLKIT -->
+    <section class="chapter" id="toolkit" data-block="toolkit" aria-labelledby="tool-h">
+      <div class="chapter__inner">
+        <h2 id="tool-h">Toolkit</h2>
+        <div class="kit">
+          <div>
+            <h3>Languages</h3>
+            <ul class="chips">
+              <li><i class="logo" data-logo="CPP-100"></i>C++</li>
+              <li><i class="logo" data-logo="python"></i>Python</li>
+              <li>C</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Robotics software</h3>
+            <ul class="chips">
+              <li><i class="logo" data-logo="ros-icon"></i>ROS / ROS 2</li>
+              <li>CAN bus</li>
+              <li><i class="logo" data-logo="protobuf"></i>Protobuf</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Simulation and modeling</h3>
+            <ul class="chips">
+              <li>Gazebo</li><li>NVIDIA Isaac Lab</li><li>MuJoCo</li><li>MATLAB</li><li>Simulink</li>
+              <li><i class="logo" data-logo="unity"></i>Unity</li><li>Unreal</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Hardware</h3>
+            <ul class="chips">
+              <li><i class="logo" data-logo="microchip"></i>NVIDIA Jetson</li>
+              <li><i class="logo" data-logo="raspberry-pi"></i>Raspberry Pi</li>
+              <li>Arduino</li><li>TurtleBot3</li><li>3D LiDAR</li>
+              <li><i class="logo" data-logo="satellite-dish"></i>GNSS</li>
+              <li>Boston Dynamics Spot</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Methods</h3>
+            <ul class="chips">
+              <li>Sensor fusion (EKF, VIO)</li><li>Kinematics</li><li>PID and control</li><li>Path planning</li><li>SLAM</li><li>3D reconstruction</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Machine learning and tools</h3>
+            <ul class="chips">
+              <li>PyTorch</li><li>TensorFlow</li>
+              <li><i class="logo" data-logo="git-alt"></i>Git</li>
+              <li><i class="logo" data-logo="docker"></i>Docker</li>
+              <li><i class="logo" data-logo="linux"></i>Linux</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="edu__title">Education</h3>
+        <ul class="edu">
+          <li>
+            <img src="assets/logos/university-of-maryland-logo.png" alt="" width="56" height="56" loading="lazy">
+            <div><strong>University of Maryland</strong><span>Master of Engineering, Robotics</span><span class="when">Aug 2021 – May 2023</span></div>
+          </li>
+          <li>
+            <img src="assets/logos/ssn-logo.png" alt="" width="56" height="56" loading="lazy">
+            <div><strong>SSN College of Engineering, Chennai</strong><span>Bachelor of Engineering, Electronics and Communication</span><span class="when">Jun 2016 – May 2020</span></div>
+          </li>
+        </ul>
+
+        <h3 class="edu__title">Publication</h3>
+        <p class="pub">“Smart Phone and Cloud Assisted Door Lock System,” 6th National Conference on Information and Communication Technology (NCICT), 2020.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="chapter chapter--end" id="contact" data-block="contact" aria-labelledby="contact-h">
+      <div class="chapter__inner">
+        <h2 id="contact-h">Building something that has to work outside the lab?</h2>
+        <p class="chapter__intro">I’m always glad to talk about state estimation, autonomy, and getting robots from simulation onto real hardware.</p>
+        <p class="cta">
+          <a class="btn" href="mailto:v.akhilrajan@gmail.com?subject=Hello%20from%20your%20portfolio" data-copy-email><i class="logo" data-logo="envelope"></i>Email me</a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/akhilrajan/"><i class="logo" data-logo="linkedin-in"></i>LinkedIn</a>
+          <a class="btn btn--ghost" href="https://github.com/Akhilrajan-V"><i class="logo" data-logo="github"></i>GitHub</a>
+          <a class="btn btn--ghost" href="assets/Akhilrajan-Vethirajan-Resume.pdf" download><i class="logo" data-logo="file-pdf"></i>Download résumé</a>
+        </p>
+        <p class="mail-line">
+          <span>Or write to</span> <code id="mail-addr">v.akhilrajan@gmail.com</code>
+          <button type="button" class="copy-btn" data-copy-email>Copy address</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </p>
+        <footer class="foot">
+          <p>“The best way to predict the future is to create it.”</p>
+          <p>© Akhilrajan Vethirajan</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <form method="dialog"><button class="lightbox__close" aria-label="Close image">Close</button></form>
+    <img alt="">
+  </dialog>
+</body>
 </html>
